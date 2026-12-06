@@ -10,26 +10,43 @@ local Warden = {}
 local BYTES_PER_FRAME = Config.FeaturesPerFrame * 4
 
 function Warden.EvaluateFlag(
-    state: EntityState,
-    flagProb: number, 
-    onVerdict: ((verdict: VerdictType, state: EntityState, flagProb: number, pingMs: number) -> ())?
+	state: EntityState,
+	flagProb: number,
+	onVerdict: ((verdict: VerdictType, state: EntityState, flagProb: number, pingMs: number) -> ())?
 )
-    local newestSlot = if state.WriteSlot == 1 then Config.HistoryFrames else state.WriteSlot - 1 
-    local baseByte = (newestSlot - 1) * BYTES_PER_FRAME
-    local pingMs = buffer.readf32(state.RingBuffer, baseByte + 40) * 500
-    local pingJitter = buffer.readf32(state.RingBuffer, baseByte + 44)
-    local now = os.clock()
 
-    if pingMs > Config.HighPingThresholdMs or pingJitter > Config.PingJitterThreshold then 
-        state.RejectedFlags += 1 
-        state.SafetyScore = math.max(0, state.SafetyScore - Config.RejectedFlagPenalty)
-        state.ZoomUntil = math.max(state.ZoomUntil, now + Config.ZoomDuration)
+	local maxPingMs = 0
+	local maxJitter = 0
+	for slot = 0, Config.HistoryFrames - 1 do
+		local slotByte = slot * BYTES_PER_FRAME
+		local pMs = buffer.readf32(state.RingBuffer, slotByte + 40) * 500
+		local jit = buffer.readf32(state.RingBuffer, slotByte + 44)
+		if pMs > maxPingMs then
+			maxPingMs = pMs
+		end
+		if jit > maxJitter then
+			maxJitter = jit
+		end
+	end
 
-        if onVerdict then 
-            onVerdict("LAG_FORGIVEN", state, flagProb, pingMs)
-        end 
-        return 
-    end 
+	local now = os.clock()
+
+	if maxPingMs > Config.HighPingThresholdMs or maxJitter > Config.PingJitterThreshold then
+		state.ZoomUntil = math.max(state.ZoomUntil, now + Config.ZoomDuration)
+
+		if (now - state.LastLagForgiven) >= 2.0 then
+			state.LastLagForgiven = now
+			state.RejectedFlags += 1
+			state.SafetyScore = math.max(0, state.SafetyScore - Config.RejectedFlagPenalty)
+
+			if onVerdict then
+				onVerdict("LAG_FORGIVEN", state, flagProb, maxPingMs)
+			end
+		end
+		return
+	end
+
+
 
     table.insert(state.ValidStrikes, now)
     for i = #state.ValidStrikes, 1, -1 do 
@@ -49,14 +66,14 @@ function Warden.EvaluateFlag(
         table.clear(state.ValidStrikes)
         state.SafetyScore = 0
         if onVerdict then 
-            onVerdict("KICK_TRIGGERED", state, flagProb, pingMs)
+            onVerdict("KICK_TRIGGERED", state, flagProb, maxPingMs)
         end
 
     else 
         state.ZoomUntil = math.max(state.ZoomUntil, now + Config.ZoomDuration)
 
         if onVerdict then 
-            onVerdict("STRIKE_LOGGED", state, flagProb, pingMs)
+            onVerdict("STRIKE_LOGGED", state, flagProb, maxPingMs)
         end 
     end 
 end

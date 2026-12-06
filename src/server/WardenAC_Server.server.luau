@@ -27,13 +27,13 @@ local stage1RowMap: { [number]: TelemetryTracker.EntityState } = {}
 local stage2RowMap: { [number]: TelemetryTracker.EntityState } = {}
 
 local function hookPlayer(player: Player)
-    if player.Character then
-        TelemetryTracker.RegisterEntity(player.Character, player)
-    end
+	if player.Character then
+		TelemetryTracker.RegisterEntity(player.Character, player)
+	end
 
-    player.CharacterAdded:Connect(function(character)
-        TelemetryTracker.RegisterEntity(character, player)
-    end)
+	player.CharacterAdded:Connect(function(character)
+		TelemetryTracker.RegisterEntity(character, player)
+	end)
 end
 
 for _, p in Players:GetPlayers() do
@@ -192,7 +192,7 @@ SandboxCommand.OnServerEvent:Connect(function(player, cmd)
 	if cmd == "ToggleSpeed" and hum then
 		hum.WalkSpeed = if hum.WalkSpeed > 16 then 16 else 21.5
 
-	elseif cmd == "ToggleFly" and root then
+	elseif cmd == "ToggleFly" and root and hum then
 		local existing = root:FindFirstChild("WardenSandboxFly")
 		if existing then
 			existing:Destroy()
@@ -200,8 +200,11 @@ SandboxCommand.OnServerEvent:Connect(function(player, cmd)
 			if att then
 				att:Destroy()
 			end
+			hum.PlatformStand = false
 		else
 			root.CFrame += Vector3.new(0, 8, 0)
+			hum.PlatformStand = true
+
 			local att = Instance.new("Attachment")
 			att.Name = "WardenSandboxAtt"
 			att.Parent = root
@@ -209,25 +212,50 @@ SandboxCommand.OnServerEvent:Connect(function(player, cmd)
 			local lv = Instance.new("LinearVelocity")
 			lv.Name = "WardenSandboxFly"
 			lv.Attachment0 = att
+			lv.RelativeTo = Enum.ActuatorRelativeTo.World
 			lv.MaxForce = 1e5
 			lv.VectorVelocity = Vector3.zero
 			lv.Parent = root
+
+			task.spawn(function()
+				while lv.Parent and hum.Parent do
+					local dir = hum.MoveDirection
+					lv.VectorVelocity = Vector3.new(dir.X * 22, 0, dir.Z * 22)
+					task.wait(0.05)
+				end
+			end)
 		end
 
 	elseif cmd == "SimLagSpike" and root then
 		task.spawn(function()
-            char:SetAttribute("SimPing", 0.36)
+			char:SetAttribute("SimPing", 0.36)
 			root.Anchored = true
 			task.wait(0.35)
 			if root.Parent then
 				root.Anchored = false
-                char:SetAttribute("SimPing", nil)
+				task.wait(1.1)
+				if char.Parent then
+					char:SetAttribute("SimPing", nil)
+				end
 			end
 		end)
 
 	elseif cmd == "ToggleBypass" then
 		local isBypassed = (char:GetAttribute(Config.BypassAttributeName) == true)
 		char:SetAttribute(Config.BypassAttributeName, not isBypassed)
+
+	elseif cmd == "SetSafety0" or cmd == "SetSafety50" or cmd == "SetSafety90" then
+		local state = TelemetryTracker.TrackedEntities[player]
+		if state then
+			table.clear(state.ValidStrikes)
+			state.ZoomUntil = 0
+			if cmd == "SetSafety0" then
+				state.SafetyScore = 0
+			elseif cmd == "SetSafety50" then
+				state.SafetyScore = 50
+			else
+				state.SafetyScore = 90
+			end
+		end
 	end
 end)
-

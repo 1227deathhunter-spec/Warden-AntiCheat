@@ -4,7 +4,9 @@
     "$className": "DataModel",
 
     "ReplicatedStorage": {
-        "$path": "src/shared"
+      "WardenAnticheat": {
+        "$path": "src/WardenAnticheat"
+    }
     },
 
     "ServerScriptService": {

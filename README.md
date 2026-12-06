@@ -15,3 +15,12 @@ rojo serve
 ```
 
 For more help, check out [the Rojo documentation](https://rojo.space/docs).
+
+## Training dojo bots
+
+With `TrainingMode` enabled, place bot models with a `Humanoid` and
+`HumanoidRootPart` in `Workspace.DojoBots`. Set each model's `Archetype`
+attribute to `Pathfinders`, `Shadows`, `Laggy`, `Speeders`, `Flyers`, or
+`WallClippers`. Alternatively, use the singular or plural archetype as the
+model's name, optionally followed by a number, space, underscore, or hyphen.
+Shadows mirror the first connected player's character after a randomized delay.

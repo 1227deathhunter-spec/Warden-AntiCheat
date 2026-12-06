@@ -21,6 +21,7 @@ export type EntityState = {
 
 	SafetyScore: number,
 	ZoomUntil: number,
+	GraceUntil: number,
 	ValidStrikes: { number },
 	RejectedFlags: number,
 }
@@ -82,6 +83,7 @@ function TelemetryTracker.RegisterEntity(model: Model, player: Player?): EntityS
 
 		SafetyScore = startSafety,
 		ZoomUntil = 0,
+		GraceUntil = os.clock() + (if player then Config.SpawnGraceSeconds else 0),
 		ValidStrikes = {},
 		RejectedFlags = 0,
 	}

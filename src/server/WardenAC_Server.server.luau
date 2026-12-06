@@ -75,6 +75,9 @@ RunService.Heartbeat:Connect(function(step_dt)
 			if state.ZoomUntil > now then
 				continue
 			end
+            if state.Model.Parent == nil or state.Humanoid.Health <= 0 or state.GraceUntil > now or state.Model:GetAttribute(Config.BypassAttributeName) == true then
+			    continue
+		    end
 
 			if state.SafetyScore >= Config.VeteranThreshold and (stage1TickCount % Config.VeteranSkipModulo) ~= 0 then
 				Warden.RewardCleanPlay(state, Config.Stage1Interval)
@@ -134,6 +137,11 @@ RunService.Heartbeat:Connect(function(step_dt)
 		local now = os.clock()
 
 		for _, state in TelemetryTracker.TrackedEntities do
+            
+            if state.Model.Parent == nil or state.Humanoid.Health <= 0 or state.GraceUntil > now or state.Model:GetAttribute(Config.BypassAttributeName) == true then
+			    continue
+		    end
+
 			if state.ZoomUntil > now and state.Model.Parent ~= nil and state.Humanoid.Health > 0 and state.Model:GetAttribute(Config.BypassAttributeName) ~= true then
 				if suspectRows >= Config.MaxEntitySlots then
 					break

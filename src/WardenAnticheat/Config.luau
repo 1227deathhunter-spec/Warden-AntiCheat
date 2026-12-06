@@ -1,21 +1,22 @@
 local Config = {
 	Enabled = true,
-	TrainingMode = false,         -- spawns Dojo NPCs & runs live backpropagation
-	DemoAlertOnly = true,         -- fires visual banner instead of Player:Kick()
-	BroadcastTelemetryHUD = true, -- streams Pass/Flag bars & Zoom states to client HUD
-	UseParallelMultiply = false,  -- Keep FALSE for small batches  to avoid actor dispatch overhead
+	TrainingMode = false,         
+	DemoAlertOnly = true,        
+	BroadcastTelemetryHUD = true, 
+	UseParallelMultiply = false,  
 
-	FeaturesPerFrame = 12,        -- 12 normalized physics/network features per snapshot
+	FeaturesPerFrame = 12,       
 	HistoryFrames = 10,          
 	Stage1Hidden = 16,      
 	Stage2Hidden1 = 48,         
 	Stage2Hidden2 = 24,
-	OutputClasses = 2,            -- Index 1 = Pass, Index 2 = Flag
+	OutputClasses = 2,          
 
-	RecordInterval = 0.10,        -- 10 Hz ring-buffer recording 
+	RecordInterval = 0.10,      
 	Stage1Interval = 0.10,        
 	Stage2Interval = 0.05,
-	ZoomDuration = 4.0,           -- Seconds a suspect stays locked in Stage 2 after a trigger
+	ZoomDuration = 4.0,         
+	SpawnGraceSeconds = 3.0,     
 	MaxEntitySlots = 125,         
 
 	DefaultNewPlayerSafety = 15,  
@@ -37,9 +38,9 @@ local Config = {
 	HighPingThresholdMs = 220,      
 	PingJitterThreshold = 0.40,     
 	StrikeWindowSeconds = 30.0,  
-	StrikesNeededNew = 2,           -- Strikes needed to kick Safety < 25
-	StrikesNeededMid = 3,           -- Strikes needed to kick Safety 25-75
-	StrikesNeededVet = 4,           -- Strikes needed to kick Safety > 75
+	StrikesNeededNew = 2,           
+	StrikesNeededMid = 3,           
+	StrikesNeededVet = 4,         
 
 	LearningRate = 0.015,
 	MiniBatchSize = 64,

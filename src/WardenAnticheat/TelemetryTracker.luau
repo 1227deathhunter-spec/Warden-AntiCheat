@@ -110,9 +110,8 @@ function TelemetryTracker.StepRecord(dt: number)
 		local currPos = state.RootPart.Position
 		local currVel = state.RootPart.AssemblyLinearVelocity
 		local _, currYaw, _ = state.RootPart.CFrame:ToEulerAnglesYXZ()
-		local currPing = if state.Player
-			then state.Player:GetNetworkPing()
-			else (state.Model:GetAttribute("SimPing") :: number? or 0)
+		local simPing = state.Model:GetAttribute("SimPing") :: number?
+		local currPing = if simPing ~= nil then simPing elseif state.Player then state.Player:GetNetworkPing() else 0
 
 		if state.Humanoid.FloorMaterial == Enum.Material.Air then
 			state.AirTime += dt

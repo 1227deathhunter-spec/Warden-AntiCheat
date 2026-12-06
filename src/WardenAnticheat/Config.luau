@@ -13,8 +13,8 @@ local Config = {
 	OutputClasses = 2,            -- Index 1 = Pass, Index 2 = Flag
 
 	RecordInterval = 0.10,        -- 10 Hz ring-buffer recording 
-	Stage1Interval = 0.25,        -- 4 Hz full-batch sweep
-	Stage2Interval = 0.10,
+	Stage1Interval = 0.10,        
+	Stage2Interval = 0.05,
 	ZoomDuration = 4.0,           -- Seconds a suspect stays locked in Stage 2 after a trigger
 	MaxEntitySlots = 125,         
 
@@ -43,15 +43,15 @@ local Config = {
 
 	LearningRate = 0.015,
 	MiniBatchSize = 64,
-	TrainInterval = 0.50,         
+	TrainInterval = 0.05,         
 	ReplayBufferMax = 2000,         
 	DojoBotCounts = {
-		Pathfinders = 6,           
-		Shadows = 6,           
-		Laggy = 3,            
-		Speeders = 3,           
-		Flyers = 3,          
-		WallClippers = 3,          
+		Pathfinders = 4,           
+		Shadows = 4,           
+		Laggy = 4,            
+		Speeders = 4,           
+		Flyers = 4,          
+		WallClippers = 4,          
 	},
 }
 

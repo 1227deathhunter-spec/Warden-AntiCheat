@@ -1,5 +1,5 @@
 --!strict
-local Config = require(script.Parent.AntiCheatConfig)
+local Config = require(script.Parent.Config)
 local TelemetryTracker = require(script.Parent.TelemetryTracker)
 
 export type EntityState = TelemetryTracker.EntityState

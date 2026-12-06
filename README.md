@@ -24,3 +24,7 @@ attribute to `Pathfinders`, `Shadows`, `Laggy`, `Speeders`, `Flyers`, or
 `WallClippers`. Alternatively, use the singular or plural archetype as the
 model's name, optionally followed by a number, space, underscore, or hyphen.
 Shadows mirror the first connected player's character after a randomized delay.
+Speeders alternate between normal and boosted walking, while Flyers ascend,
+cruise, and descend using sustained velocity. WallClippers seek collidable
+walls and temporarily disable their own collisions to pass through them.
+Bots must have unanchored assemblies; wall-clipping requires reachable walls.

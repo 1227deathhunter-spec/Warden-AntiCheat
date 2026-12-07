@@ -24,6 +24,7 @@ export type EntityState = {
 	GraceUntil: number,
 	ValidStrikes: { number },
 	RejectedFlags: number,
+	LastLagForgiven: number,
 }
 
 local TelemetryTracker = {}
@@ -86,6 +87,7 @@ function TelemetryTracker.RegisterEntity(model: Model, player: Player?): EntityS
 		GraceUntil = os.clock() + (if player then Config.SpawnGraceSeconds else 0),
 		ValidStrikes = {},
 		RejectedFlags = 0,
+	LastLagForgiven = 0,
 	}
 
 	TelemetryTracker.TrackedEntities[key] = state

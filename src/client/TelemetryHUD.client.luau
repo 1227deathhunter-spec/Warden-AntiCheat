@@ -312,7 +312,7 @@ local buttonDefs = {
 	{ Label = "Safety: 0 (Fresh Alt)", Cmd = "SetSafety0" },
 	{ Label = "Safety: 50 (Regular)", Cmd = "SetSafety50" },
 	{ Label = "Safety: 90 (Veteran)", Cmd = "SetSafety90" },
-	{ Label = "Export Trained Weights", Cmd = "ExportWeights" },
+	{ Label = "Export Weights (F9 to view)", Cmd = "ExportWeights" },
 }
 
 for idx, def in ipairs(buttonDefs) do

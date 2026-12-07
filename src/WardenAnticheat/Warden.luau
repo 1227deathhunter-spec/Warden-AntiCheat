@@ -34,7 +34,7 @@ function Warden.EvaluateFlag(
 	if maxPingMs > Config.HighPingThresholdMs or maxJitter > Config.PingJitterThreshold then
 		state.ZoomUntil = math.max(state.ZoomUntil, now + Config.ZoomDuration)
 
-		if (now - state.LastLagForgiven) >= 2.0 then
+		if (now - (state.LastLagForgiven or 0)) >= 2.0 then
 			state.LastLagForgiven = now
 			state.RejectedFlags += 1
 			state.SafetyScore = math.max(0, state.SafetyScore - Config.RejectedFlagPenalty)

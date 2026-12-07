@@ -137,7 +137,7 @@ RunService.Heartbeat:Connect(function(step_dt)
 		local now = os.clock()
 
 		for _, state in TelemetryTracker.TrackedEntities do
-            
+
             if state.Model.Parent == nil or state.Humanoid.Health <= 0 or state.GraceUntil > now or state.Model:GetAttribute(Config.BypassAttributeName) == true then
 			    continue
 		    end
@@ -235,22 +235,32 @@ SandboxCommand.OnServerEvent:Connect(function(player, cmd)
 		end
 
 	elseif cmd == "SimLagSpike" and root then
+		local token = (char:GetAttribute("LagToken") :: number? or 0) + 1
+		char:SetAttribute("LagToken", token)
+
 		task.spawn(function()
 			char:SetAttribute("SimPing", 0.36)
 			root.Anchored = true
 			task.wait(0.35)
-			if root.Parent then
+			if root.Parent and char:GetAttribute("LagToken") == token then
 				root.Anchored = false
-				task.wait(1.1)
-				if char.Parent then
-					char:SetAttribute("SimPing", nil)
-				end
+			end
+			task.wait(1.2)
+			if char.Parent and char:GetAttribute("LagToken") == token then
+				char:SetAttribute("SimPing", nil)
 			end
 		end)
 
 	elseif cmd == "ToggleBypass" then
 		local isBypassed = (char:GetAttribute(Config.BypassAttributeName) == true)
 		char:SetAttribute(Config.BypassAttributeName, not isBypassed)
+        
+	elseif cmd == "ExportWeights" then
+		print("STAGE 1 NET WEIGHTS:")
+		print(stage1Net:ExportWeights())
+		print("\n--------------------------------------------\n")
+		print("STAGE 2 NET WEIGHTS:")
+		print(stage2Net:ExportWeights())
 
 	elseif cmd == "SetSafety0" or cmd == "SetSafety50" or cmd == "SetSafety90" then
 		local state = TelemetryTracker.TrackedEntities[player]

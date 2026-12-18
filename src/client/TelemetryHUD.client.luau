@@ -1,4 +1,9 @@
 --!strict
+
+--[[
+	AI generated because I am NOT a UI designer.
+]]
+
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
